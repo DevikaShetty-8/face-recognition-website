@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-md">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Live Classroom Face Scanner</h2>
+        <p class="text-xs text-slate-500 mb-4">High-accuracy video scanning engine mapping classroom attendance fields dynamically.</p>
+        <div class="overflow-hidden rounded-xl border border-slate-300 aspect-video bg-slate-900 relative shadow-inner">
+            <img src="{{ url_for('video_feed') }}" class="w-full h-full object-cover" alt="Classroom Scanner Feed Loading..." />
+        </div>
+    </div>
+    
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-md flex flex-col justify-between">
+        <div>
+            <h3 class="text-md font-bold text-slate-900 mb-2">Scanner Parameters</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                This monitoring terminal logs classroom profiles efficiently. Visual tracking markers are rendered uniformly over deep-learning face vectors, while structural identity matching tasks run independently in the background to ensure fluid, stable execution.
+            </p>
+        </div>
+        <div class="mt-6 border-t border-slate-200 pt-4 space-y-2.5">
+            <div class="flex justify-between text-xs font-mono font-semibold">
+                <span class="text-slate-400">Capture Resolution:</span>
+                <span class="text-slate-800">640x480</span>
+            </div>
+            <div class="flex justify-between text-xs font-mono font-semibold">
+                <span class="text-slate-400">Locked Feed Rate:</span>
+                <span class="text-emerald-600">15 FPS Stable</span>
+            </div>
+            <div class="flex justify-between text-xs font-mono font-semibold">
+                <span class="text-slate-400">Processing State:</span>
+                <span class="text-emerald-600">Asynchronous Worker</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

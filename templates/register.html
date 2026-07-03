@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+    <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-8 shadow-md">
+        <h2 class="text-2xl font-black text-slate-900 mb-1">Register New Member</h2>
+        <p class="text-xs text-slate-500 mb-6">Create a student or faculty account and lock their biographical image records to the database.</p>
+        
+        <form method="POST" id="regForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-1">Full Name</label>
+                    <input type="text" name="name" required placeholder="e.g., Sahith Kumar" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white transition text-sm font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-1">Unique Identifier (USN / ID)</label>
+                    <input type="text" id="memberId" name="identifier" required placeholder="e.g., NNM23IS089" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white transition text-sm font-medium">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-1">Institutional Role Group</label>
+                    <select name="role" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white transition text-sm font-medium">
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher / Faculty</option>
+                        <option value="Non-Teaching Staff">Non-Teaching Staff</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-1">Classroom / Batch Section</label>
+                    <input type="text" name="batch" required placeholder="e.g., 5th Sem ISE - B" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white transition text-sm font-medium">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-1">Account Gateway Password</label>
+                <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white transition text-sm font-medium">
+            </div>
+            
+            <input type="hidden" name="image_data" id="imgData">
+            <button type="button" id="snap" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl tracking-wide shadow-md cursor-pointer transition transform active:scale-[0.99] mt-2">
+                Capture Photo & Save Profile
+            </button>
+        </form>
+    </div>
+
+    <div class="lg:col-span-2 bg-white border border-slate-200 p-6 rounded-xl shadow-md flex flex-col items-center">
+        <h3 class="text-xs font-bold tracking-wider uppercase text-slate-600 mb-3 self-start">Camera Viewfinder</h3>
+        <div class="w-full aspect-video rounded-xl border border-slate-300 overflow-hidden relative shadow-inner bg-slate-50">
+            <video id="vView" autoplay playsinline class="w-full h-full object-cover"></video>
+            <canvas id="hiddenCanvas" class="hidden"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-3 text-center leading-normal font-medium">This viewport uses local sandbox hooks to run without impacting the classroom streaming scanner threads.</p>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById('vView');
+    const canvas = document.getElementById('hiddenCanvas');
+    const snapBtn = document.getElementById('snap');
+    const form = document.getElementById('regForm');
+    const hiddenInput = document.getElementById('imgData');
+    const memberId = document.getElementById('memberId');
+
+    navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+        .then(stream => { video.srcObject = stream; })
+        .catch(err => {
+            alert("Webcam connection failed: Check system permissions or close any background tabs running the live monitor stream.");
+            console.error(err);
+        });
+
+    snapBtn.addEventListener('click', () => {
+        if(!memberId.value.trim()){ alert("Please declare a valid USN or institutional ID row reference first."); memberId.focus(); return; }
+        canvas.width = 640; canvas.height = 480;
+        canvas.getContext('2d').drawImage(video, 0, 0, 640, 480);
+        hiddenInput.value = canvas.toDataURL('image/jpeg', 0.9);
+        form.submit();
+    });
+</script>
+{% endblock %}

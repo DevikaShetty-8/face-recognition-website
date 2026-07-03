@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-8 border-b border-slate-200 pb-5">
+    <h1 class="text-3xl font-black text-slate-900">Student Directory Registry</h1>
+    <p class="text-sm text-slate-500 mt-1">Verified user records matching biometric identity images cached inside SQLite indices.</p>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xl">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold tracking-wider text-slate-600 uppercase">
+                    <th class="p-4">Biometric Snapshot</th>
+                    <th class="p-4">Full Profile Name</th>
+                    <th class="p-4">Role Group</th>
+                    <th class="p-4">USN / Identifier</th>
+                    <th class="p-4">Classroom / Batch</th>
+                    <th class="p-4 text-right">System Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm font-medium text-slate-700">
+                {% for user in users %}
+                <tr class="hover:bg-slate-50/50 transition duration-150">
+                    <td class="p-4">
+                        <div class="w-12 h-12 rounded-lg border border-slate-200 overflow-hidden bg-slate-50 flex items-center justify-center relative shadow-inner">
+                            <img src="{{ url_for('static', filename='registered_faces/' ~ user.identifier ~ '_' ~ user.role ~ '.jpg') }}" 
+                                 class="w-full h-full object-cover relative z-10" 
+                                 alt="Badge"
+                                 onerror="this.style.display='none';">
+                            <div class="absolute inset-0 bg-slate-200 flex items-center justify-center text-slate-400 font-bold text-xs uppercase tracking-wider z-0">
+                                Bio
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-4 font-bold text-slate-900">{{ user.name }}</td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-0.5 rounded text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
+                            {{ user.role }}
+                        </span>
+                    </td>
+                    <td class="p-4 font-mono text-xs text-slate-500">{{ user.identifier }}</td>
+                    <td class="p-4 text-xs text-slate-600 font-mono">{{ user.batch }}</td>
+                    <td class="p-4 text-right">
+                        {% if session.get('role') == 'Teacher' %}
+                        <form action="{{ url_for('delete_member', identifier=user.identifier, role=user.role) }}" method="POST" onsubmit="return confirm('Are you completely sure you want to permanently delete this member\'s entire identity record, profile photo, and attendance history? This action cannot be undone.');" class="inline">
+                            <button type="submit" class="text-xs bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-500 px-3 py-1.5 rounded-lg font-bold tracking-wide cursor-pointer transition duration-150">
+                                Delete Profile
+                            </button>
+                        </form>
+                        {% else %}
+                        <div class="inline-flex items-center space-x-1.5 text-xs text-slate-400 italic bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
+                            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span>Locked</span>
+                        </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="p-8 text-center text-slate-400 text-sm font-medium italic">No institutional database rows loaded in the active SQLite system schemas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

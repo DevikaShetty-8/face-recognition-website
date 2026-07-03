@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+    {% if session.get('user_id') %}
+    <nav class="border-b border-slate-200 bg-white shadow-xs sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
+                    <span class="text-emerald-600 text-2xl">🎓</span> ATTENDANCE SYSTEM
+                </span>
+            </div>
+            <div class="flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                <a href="{{ url_for('dashboard') }}" class="hover:text-emerald-600 transition duration-150">Dashboard</a>
+                <a href="{{ url_for('detect') }}" class="hover:text-emerald-600 transition duration-150">Classroom Scanner</a>
+                <a href="{{ url_for('register') }}" class="hover:text-emerald-600 transition duration-150">Register Member</a>
+                <a href="{{ url_for('members') }}" class="hover:text-emerald-600 transition duration-150">Student Directory</a>
+                <span class="text-slate-300">|</span>
+                <span class="text-slate-700 font-mono text-xs bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs">
+                    {{ session['name'] }} ({{ session['role'] }})
+                </span>
+                <a href="{{ url_for('logout') }}" class="text-rose-600 hover:text-rose-700 transition duration-150 font-bold">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-10">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-4 mb-6 rounded-xl border font-medium shadow-xs {% if category == 'success' %}bg-emerald-50 text-emerald-800 border-emerald-200{% else %}bg-rose-50 text-rose-800 border-rose-200{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

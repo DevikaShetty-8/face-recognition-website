@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto my-12 bg-white border border-slate-200 p-8 rounded-2xl shadow-xl relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600"></div>
+    
+    <div class="text-center mb-8">
+        <div class="text-4xl inline-block mb-2">🏛️</div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">College Portal Login</h2>
+        <p class="text-sm text-slate-500 mt-1">Enter your registered credentials to access the system.</p>
+    </div>
+    
+    <form method="POST" class="space-y-5">
+        <div>
+            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Institutional Role</label>
+            <select name="role" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
+                <option value="Student">Student</option>
+                <option value="Teacher">Teacher / Faculty</option>
+                <option value="Non-Teaching Staff">Non-Teaching Staff</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Unique Identifier (USN / ID)</label>
+            <input type="text" name="identifier" required placeholder="e.g., NNM23IS089" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
+        </div>
+        <div>
+            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Account Password</label>
+            <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl tracking-wide shadow-md transition duration-150 cursor-pointer transform active:scale-[0.99]">
+            Verify Credentials & Log In
+        </button>
+    </form>
+</div>
+{% endblock %}
