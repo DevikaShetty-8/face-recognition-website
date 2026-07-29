@@ -43,6 +43,17 @@ def init_db():
             FOREIGN KEY(user_id) REFERENCES users(id)
         )
     ''')
+    
+    # Pre-configure Admin & Teacher Accounts
+    cursor.execute('''
+        INSERT OR IGNORE INTO users (id, name, role, identifier, batch, password)
+        VALUES (1, 'College Principal', 'Admin', 'admin', 'Management', 'admin123')
+    ''')
+    cursor.execute('''
+        INSERT OR IGNORE INTO users (id, name, role, identifier, batch, password)
+        VALUES (2, 'Classroom Faculty', 'Teacher', 'teacher', 'Faculty Staff', 'teacher123')
+    ''')
+    
     conn.commit()
     conn.close()
 
@@ -144,7 +155,6 @@ def unified_face_processor_worker():
             
         for (top, right, bottom, left), encoding in zip(locations, encodings):
             matched_user_id = None
-            # UPDATED: Changed default label from "Scanning..." to "Unknown"
             display_text = "Unknown"
             box_color = (117, 117, 117) 
             
@@ -221,9 +231,13 @@ def generate_video_stream():
         sleep_duration = max(0.066 - processing_time, 0)
         time.sleep(sleep_duration)
 
-# --- APIS & ROUTING ---
+# --- ROUTING & ROLE PERMISSIONS ---
 @app.route('/')
 def root_redirect():
+    if 'user_id' in session:
+        if session.get('role') == 'Admin':
+            return redirect(url_for('dashboard'))
+        return redirect(url_for('detect'))
     return redirect(url_for('login'))
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -233,12 +247,23 @@ def login():
         password = request.form.get('password').strip()
         role = request.form.get('role')
         
-        if identifier == 'ADMIN01' and password == 'admin123':
+        # Admin Credentials Verification
+        if identifier == 'admin' and password == 'admin123' and role == 'Admin':
             session['user_id'] = 1
-            session['name'] = 'Admin Teacher'
-            session['role'] = 'Teacher'
-            session['identifier'] = 'ADMIN01'
+            session['name'] = 'College Principal'
+            session['role'] = 'Admin'
+            session['identifier'] = 'admin'
+            flash("Welcome Principal. Admin Panel Loaded.", "success")
             return redirect(url_for('dashboard'))
+
+        # Teacher Credentials Verification
+        if identifier == 'teacher' and password == 'teacher123' and role == 'Teacher':
+            session['user_id'] = 2
+            session['name'] = 'Classroom Faculty'
+            session['role'] = 'Teacher'
+            session['identifier'] = 'teacher'
+            flash("Welcome Faculty Member. Classroom Terminal Active.", "success")
+            return redirect(url_for('detect'))
             
         conn = get_db_connection()
         user = conn.execute('SELECT * FROM users WHERE identifier = ? AND role = ?', (identifier, role)).fetchone()
@@ -250,9 +275,13 @@ def login():
             session['role'] = user['role']
             session['identifier'] = user['identifier']
             flash(f"Welcome back, {user['name']}!", "success")
-            return redirect(url_for('dashboard'))
+            
+            if user['role'] == 'Admin':
+                return redirect(url_for('dashboard'))
+            else:
+                return redirect(url_for('detect'))
         else:
-            flash("Invalid credentials or matching system role profile mismatch.", "danger")
+            flash("Invalid credentials or role selection.", "danger")
     return render_template('login.html')
 
 @app.route('/logout')
@@ -265,6 +294,11 @@ def logout():
 def dashboard():
     global pause_camera_threads
     if 'user_id' not in session: return redirect(url_for('login'))
+    
+    if session.get('role') != 'Admin':
+        flash("Access Denied: Master Dashboard is restricted to Admin/Principal.", "danger")
+        return redirect(url_for('detect'))
+        
     pause_camera_threads = False
     
     try:
@@ -284,7 +318,7 @@ def dashboard():
         return render_template('dashboard.html', total_users=total_users, total_logs=total_logs, recent_logs=recent_logs)
     except Exception as e:
         session.clear()
-        flash("Your institutional session has expired or the database connection reset. Please sign in again.", "danger")
+        flash("Session expired. Please sign in again.", "danger")
         return redirect(url_for('login'))
 
 @app.route('/detect')
@@ -304,6 +338,10 @@ def register():
     global pause_camera_threads, global_video_capture
     if 'user_id' not in session: return redirect(url_for('login'))
     
+    if session.get('role') != 'Admin':
+        flash("Access Denied: Profile registration requires Admin privileges.", "danger")
+        return redirect(url_for('detect'))
+    
     pause_camera_threads = True
     if global_video_capture.isOpened():
         global_video_capture.release()
@@ -317,7 +355,7 @@ def register():
         image_data = request.form.get('image_data')
         
         if not (name and identifier and batch and password and image_data):
-            flash("All data inputs and biometric capture strings required.", "danger")
+            flash("All data fields and camera image capture required.", "danger")
             return redirect(url_for('register'))
             
         try:
@@ -338,13 +376,13 @@ def register():
             threading.Thread(target=load_face_encodings_cache, daemon=True).start()
             
             pause_camera_threads = False
-            flash(f"Profile {identifier} registered successfully to database.", "success")
+            flash(f"Profile {identifier} successfully registered.", "success")
             return redirect(url_for('members'))
             
         except sqlite3.IntegrityError:
-            flash("Database Rejection: This Identifier ID code already exists.", "danger")
+            flash("Identifier ID already exists in system database.", "danger")
         except Exception as e:
-            flash(f"System tracking error layout fault: {str(e)}", "danger")
+            flash(f"Registration failure: {str(e)}", "danger")
             
     return render_template('register.html')
 
@@ -362,8 +400,9 @@ def members():
 @app.route('/delete_member/<identifier>/<role>', methods=['POST'])
 def delete_member(identifier, role):
     if 'user_id' not in session: return redirect(url_for('login'))
-    if session.get('role') != 'Teacher':
-        flash("Access Denied: Only Teacher accounts can delete database records.", "danger")
+    
+    if session.get('role') != 'Admin':
+        flash("Access Denied: Only Admin can delete user profiles.", "danger")
         return redirect(url_for('members'))
 
     try:
@@ -386,12 +425,10 @@ def delete_member(identifier, role):
                     pass 
                 
             load_face_encodings_cache()
-            flash(f"Successfully purged member profile [{identifier}] from active grids.", "success")
-        else:
-            flash("Member profile record not found in system partition.", "danger")
+            flash(f"Purged profile [{identifier}] from active database.", "success")
         conn.close()
     except Exception as e:
-        flash(f"Database operation failed: {str(e)}", "danger")
+        flash(f"Operation failed: {str(e)}", "danger")
     return redirect(url_for('members'))
 
 @app.route('/registered_faces/<filename>')
@@ -399,17 +436,4 @@ def serve_registered_image(filename):
     return send_from_directory(FACES_DIR, filename)
 
 if __name__ == '__main__':
-    try:
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-        cursor.execute('''
-            INSERT OR IGNORE INTO users (name, role, identifier, batch, password)
-            VALUES ('Admin Teacher', 'Teacher', 'ADMIN01', 'Staff-2026', 'admin123')
-        ''')
-        conn.commit()
-        print("💡 System Status: Default account ADMIN01 verified and secured.")
-        conn.close()
-    except Exception as e:
-        print(f"Database setup warning: {e}")
-
     app.run(host='localhost', debug=True, port=5000, use_reloader=False)

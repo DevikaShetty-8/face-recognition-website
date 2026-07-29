@@ -1,34 +1,101 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="max-w-md mx-auto my-12 bg-white border border-slate-200 p-8 rounded-2xl shadow-xl relative overflow-hidden">
-    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600"></div>
+<div class="py-4 relative">
     
-    <div class="text-center mb-8">
-        <div class="text-4xl inline-block mb-2">🏛️</div>
-        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">College Portal Login</h2>
-        <p class="text-sm text-slate-500 mt-1">Enter your registered credentials to access the system.</p>
+    <!-- Hero Grid with Campus Visuals -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Column: University Visual Hero Section -->
+        <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-2xs">
+                    🏛️ Official University Portal
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    Smart Campus <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600">
+                        Attendance System
+                    </span>
+                </h1>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-lg">
+                    High-precision biometric attendance platform built for university management and live classroom face scanning.
+                </p>
+            </div>
+
+            <!-- University Campus Visual Container -->
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 group">
+                <!-- University Background Image Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1200&q=80" 
+                     alt="University Campus Architecture" 
+                     class="w-full h-72 object-cover object-center group-hover:scale-105 transition duration-700">
+
+                <div class="absolute bottom-0 left-0 right-0 p-6 z-20 text-white space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold font-mono tracking-widest text-emerald-400 uppercase">UNIVERSITY AUTOMATION</span>
+                        <span class="text-[10px] bg-emerald-500/30 text-emerald-300 font-bold px-2.5 py-1 rounded-md border border-emerald-400/30 backdrop-blur-xs">
+                            Biometric Core Live
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-900/80 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                            <div class="text-emerald-400 font-bold text-xs mb-0.5">🏛️ Admin Portal</div>
+                            <p class="text-slate-300 text-[11px] leading-tight">Executive dashboard with student records and complete metrics.</p>
+                        </div>
+                        <div class="bg-slate-900/80 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                            <div class="text-teal-400 font-bold text-xs mb-0.5">📷 Teacher Terminal</div>
+                            <p class="text-slate-300 text-[11px] leading-tight">Classroom scanning terminal for real-time student check-ins.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Login Card -->
+        <div class="lg:col-span-5">
+            <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600"></div>
+                
+                <div class="text-center mb-6">
+                    <div class="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 text-xl mx-auto mb-2 border border-emerald-100 shadow-2xs">
+                        🔐
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Sign In To Portal</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Select role and enter your credentials</p>
+                </div>
+
+                <form method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Institutional Role</label>
+                        <!-- Strictly Admin & Teacher Options (Student option removed) -->
+                        <select name="role" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium focus:bg-white focus:border-emerald-500 focus:outline-none transition">
+                            <option value="Admin">Admin (Principal / Management)</option>
+                            <option value="Teacher">Teacher / Faculty</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Identifier Code (ID)</label>
+                        <input type="text" name="identifier" required placeholder="e.g., admin or teacher" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium focus:bg-white focus:border-emerald-500 focus:outline-none transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Password</label>
+                        <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium focus:bg-white focus:border-emerald-500 focus:outline-none transition">
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm shadow-md hover:shadow-lg transition cursor-pointer active:scale-[0.99] mt-2">
+                        Verify & Access Terminal
+                    </button>
+                </form>
+
+                <!-- Credentials Info Box -->
+                <div class="mt-6 pt-4 border-t border-slate-100 space-y-1.5 text-center">
+                    
+                </div>
+            </div>
+        </div>
+
     </div>
-    
-    <form method="POST" class="space-y-5">
-        <div>
-            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Institutional Role</label>
-            <select name="role" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
-                <option value="Student">Student</option>
-                <option value="Teacher">Teacher / Faculty</option>
-                <option value="Non-Teaching Staff">Non-Teaching Staff</option>
-            </select>
-        </div>
-        <div>
-            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Unique Identifier (USN / ID)</label>
-            <input type="text" name="identifier" required placeholder="e.g., NNM23IS089" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
-        </div>
-        <div>
-            <label class="block text-xs font-bold tracking-wider text-slate-600 uppercase mb-2">Account Password</label>
-            <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white font-medium transition duration-150">
-        </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl tracking-wide shadow-md transition duration-150 cursor-pointer transform active:scale-[0.99]">
-            Verify Credentials & Log In
-        </button>
-    </form>
 </div>
 {% endblock %}

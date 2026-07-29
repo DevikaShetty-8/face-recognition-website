@@ -1,33 +1,58 @@
 {% extends 'base.html' %}
 {% block content %}
+<div class="mb-6 pb-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between">
+    <div>
+        <h1 class="text-2xl font-black text-slate-900">Classroom Scanner Terminal</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Teachers can keep this camera feed active during class for student check-ins.</p>
+    </div>
+    <div class="mt-3 md:mt-0 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Camera Engine Running
+    </div>
+</div>
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-md">
-        <h2 class="text-xl font-bold text-slate-900 mb-1">Live Classroom Face Scanner</h2>
-        <p class="text-xs text-slate-500 mb-4">High-accuracy video scanning engine mapping classroom attendance fields dynamically.</p>
+    <!-- Camera Stream Viewport -->
+    <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-md">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-slate-900">Live Video Recognition Feed</h2>
+            <span class="text-xs font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md border border-slate-200">
+                640x480 @ 15 FPS
+            </span>
+        </div>
         <div class="overflow-hidden rounded-xl border border-slate-300 aspect-video bg-slate-900 relative shadow-inner">
             <img src="{{ url_for('video_feed') }}" class="w-full h-full object-cover" alt="Classroom Scanner Feed Loading..." />
         </div>
     </div>
     
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-md flex flex-col justify-between">
+    <!-- Operator Instructions Card -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-md flex flex-col justify-between">
         <div>
-            <h3 class="text-md font-bold text-slate-900 mb-2">Scanner Parameters</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">
-                This monitoring terminal logs classroom profiles efficiently. Visual tracking markers are rendered uniformly over deep-learning face vectors, while structural identity matching tasks run independently in the background to ensure fluid, stable execution.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Operator Instructions</h3>
+            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-slate-800 block mb-0.5">1. Position the Camera:</strong>
+                    Ensure the webcam faces the classroom entrance or front podium.
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-slate-800 block mb-0.5">2. Automatic Recognition:</strong>
+                    Students walking past will show a green bounding box and be logged in the database instantly.
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-slate-800 block mb-0.5">3. Verification:</strong>
+                    View logged entries in the <a href="{{ url_for('members') }}" class="text-emerald-600 font-bold hover:underline">Student Records</a> directory.
+                </div>
+            </div>
         </div>
-        <div class="mt-6 border-t border-slate-200 pt-4 space-y-2.5">
-            <div class="flex justify-between text-xs font-mono font-semibold">
-                <span class="text-slate-400">Capture Resolution:</span>
-                <span class="text-slate-800">640x480</span>
+
+        <div class="mt-6 border-t border-slate-200 pt-4 space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+                <span class="text-slate-400">Processing Mode:</span>
+                <span class="text-emerald-600 font-bold">Asynchronous Worker</span>
             </div>
-            <div class="flex justify-between text-xs font-mono font-semibold">
-                <span class="text-slate-400">Locked Feed Rate:</span>
-                <span class="text-emerald-600">15 FPS Stable</span>
-            </div>
-            <div class="flex justify-between text-xs font-mono font-semibold">
-                <span class="text-slate-400">Processing State:</span>
-                <span class="text-emerald-600">Asynchronous Worker</span>
+            <div class="flex justify-between text-xs font-mono">
+                <span class="text-slate-400">Database Connection:</span>
+                <span class="text-slate-800 font-bold">SQLite Connected</span>
             </div>
         </div>
     </div>

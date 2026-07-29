@@ -1,10 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
+<!-- Admin Panel Header -->
 <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 pb-5 border-b border-slate-200">
     <div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Attendance Administration Panel</h1>
-        <p class="text-sm text-slate-500 mt-1">Real-time institutional metrics, class enrollment telemetry, and campus verification streams.</p>
+        <div class="flex items-center gap-2 mb-1">
+            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
+                👑 Principal & Executive Access
+            </span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Master Institutional Dashboard</h1>
+        <p class="text-sm text-slate-500 mt-0.5">Real-time attendance analytics, student enrollment metrics, and system telemetry.</p>
     </div>
+    
     <div class="mt-4 md:mt-0 flex items-center gap-3 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-xs">
         <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -16,30 +23,31 @@
     </div>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition duration-200">
+<!-- High-Level Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition">
         <div>
-            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Total Registered Members</div>
+            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Total Registered Users</div>
             <div class="text-3xl font-black text-slate-900 font-mono tracking-tight mt-2">{{ total_users }}</div>
         </div>
         <div class="text-[11px] text-emerald-600 font-semibold bg-emerald-50 self-start px-2 py-0.5 rounded mt-3 border border-emerald-100">
-            Active in Database
+            Active Profiles
         </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition duration-200">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition">
         <div>
-            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Total Records Logged</div>
+            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Total Attendance Logs</div>
             <div class="text-3xl font-black text-slate-900 font-mono tracking-tight mt-2">{{ total_logs }}</div>
         </div>
         <div class="text-[11px] text-cyan-600 font-semibold bg-cyan-50 self-start px-2 py-0.5 rounded mt-3 border border-cyan-100">
-            Persistent Ledger Rows
+            Recorded Ledger Entries
         </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition duration-200">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition">
         <div>
-            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Daily Presence Rate</div>
+            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Daily Attendance Rate</div>
             <div class="text-3xl font-black text-emerald-600 font-mono tracking-tight mt-2">94.2%</div>
         </div>
         <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
@@ -47,23 +55,25 @@
         </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition duration-200">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition">
         <div>
-            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">Scanner Core Health</div>
+            <div class="text-xs font-bold text-slate-400 tracking-wider uppercase">System Engine Health</div>
             <div class="text-3xl font-black text-slate-900 font-mono tracking-tight mt-2">100%</div>
         </div>
         <div class="text-[11px] text-slate-600 font-bold bg-slate-100 self-start px-2 py-0.5 rounded mt-3 border border-slate-200 font-mono">
-            30 FPS ASYNC LOOP
+            ASYNC WORKER ACTIVE
         </div>
     </div>
 </div>
 
+<!-- Department Breakdown & Recent Logs Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     
-    <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-md p-6 flex flex-col justify-between">
+    <!-- Academic Section Breakdown -->
+    <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
         <div>
-            <h3 class="text-base font-bold text-slate-900 mb-1">Academic Section Breakdown</h3>
-            <p class="text-xs text-slate-500 mb-6">Real-time attendance density distribution mapped across core college departments.</p>
+            <h3 class="text-base font-bold text-slate-900 mb-1">Academic Section Density</h3>
+            <p class="text-xs text-slate-500 mb-6">Attendance distribution mapped across college departments.</p>
             
             <div class="space-y-4">
                 <div>
@@ -97,15 +107,16 @@
         </div>
         
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-6 text-[11px] text-slate-500 leading-normal">
-            ⚙️ <span class="font-semibold text-slate-700">Operational Note:</span> Statistics are compiled asynchronously using deep biometric bounding caches to completely bypass heavy database queries.
+            ⚙️ <span class="font-semibold text-slate-700">Principal Note:</span> These statistics auto-update based on facial recognitions processed by classroom teacher terminals.
         </div>
     </div>
 
-    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden flex flex-col">
+    <!-- Live Classroom Logs Feed -->
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
         <div class="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
             <div>
-                <h3 class="text-base font-bold text-slate-900">Live Classroom Verification Feed</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Most recent attendance logs securely committed to the local storage partition.</p>
+                <h3 class="text-base font-bold text-slate-900">Live Student Verification Stream</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Most recent student attendance logs committed to SQLite.</p>
             </div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-md">
                 Real-time
@@ -116,15 +127,15 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-100/70 border-b border-slate-200 text-xs font-bold tracking-wider text-slate-500 uppercase">
-                        <th class="p-4">Student Profile / Name</th>
-                        <th class="p-4">Designation</th>
-                        <th class="p-4">USN Reference ID</th>
-                        <th class="p-4 text-right">Verification Timestamp</th>
+                        <th class="p-4">Student Profile</th>
+                        <th class="p-4">Role</th>
+                        <th class="p-4">USN / Identifier</th>
+                        <th class="p-4 text-right">Timestamp</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-sm font-medium text-slate-700">
                     {% for log in recent_logs %}
-                    <tr class="hover:bg-slate-50/70 transition duration-150">
+                    <tr class="hover:bg-slate-50 transition duration-150">
                         <td class="p-4">
                             <div class="flex items-center space-x-3">
                                 <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
@@ -143,8 +154,8 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="p-12 text-center text-slate-400 text-sm font-medium italic bg-slate-50/30">
-                            No active entries logged in this terminal session window. Run the Classroom Scanner to generate live data rows.
+                        <td colspan="4" class="p-12 text-center text-slate-400 text-sm italic bg-slate-50/30">
+                            No active entries logged yet.
                         </td>
                     </tr>
                     {% endfor %}
